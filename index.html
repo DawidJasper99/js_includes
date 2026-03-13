@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabliceZad4</title>
+    <style>
+        body{
+            font-family: helvetica;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #kontener,#sprawdzenie{
+            background-color: rgba(206, 206, 206, 0.562);
+            width: 200px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        button{
+            margin: 10px;
+            padding: 7px;
+            border: none;
+            border-radius: 0.4em;
+            transition: all 0.15s;
+        }
+        button:hover{
+            background-color: rgb(180, 180, 180);
+        }
+    </style>
+</head>
+<body onload="wyswietlanie()">
+
+    <div id="kontener">
+
+    </div>
+    <div id="sprawdzenie">
+        <p>wyszukaj:</p>
+        <p>(wielkość liter ważna)</p>
+        <input type="text" id="poleWpisywania">
+        <button onclick="sprawdzenie()">Sprawdź</button>
+    </div>
+
+    <script>
+        let marki = [
+        "BMW",
+        "Audi",
+        "Mercedes",
+        "Dacia",
+        "Opel",
+        "VW",
+        "samochud"
+        ];
+
+        let container = document.getElementById('kontener');
+
+        let szukaj = document.getElementById('poleWpisywania');
+
+        function wyswietlanie() {
+            container.innerHTML = ``;
+
+            for(let i = 0; i < marki.length; i++) {
+                container.innerHTML += `<p>${marki[i]}</p>`;
+            };
+        };
+
+        function sprawdzenie(){
+            if (szukaj.value == ""){
+                alert(`nic nie wpisałeś`);
+            } else if (marki.includes(szukaj.value)){
+                alert(`${szukaj.value} znajduje się w tablicy`);
+            } else{
+                alert(`O nie, jesteśmy straceni, nie ma go tu`);
+            };
+        };
+    </script>
+</body>
+</html>
